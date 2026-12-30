@@ -18,7 +18,7 @@ const built = fs.existsSync(out) ? fs.statSync(out).mtimeMs : -1;
 console.log(!fs.existsSync(out) || inputs.some((file) => !fs.existsSync(file) || fs.statSync(file).mtimeMs > built) ? "true" : "false");
 ')"
 if [[ "$build_needed" == true ]]; then
-  run npm run build -- --bypass-lock
+  run npm run build
 fi
 
 run mkdir -p /home/runner/work/_temp/omgithub-web
