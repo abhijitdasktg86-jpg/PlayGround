@@ -1,0 +1,8 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {makeCharacter} from './world.js';
+export function spawnBots(world,count=11,playerPos){const bots=[];for(let i=0;i<count;i++){const a=i*2.399+.4,r=25+(i%5)*10;let x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.hypot(x-playerPos.x,z-playerPos.z)<16){x+=26;z-=14;}const mesh=makeCharacter([0xd84f59,0xb568d9,0xdd8d41,0x3ba7a4][i%4]);mesh.position.set(x,0,z);world.scene.add(mesh);bots.push({mesh,pos:new THREE.Vector3(x,0,z),hp:100,alive:true,fire:1.5+(i%5)*.37,patrol:a,cover:(i%3===0),id:i+1,attackDelay:0});}return bots;}
+export function updateBots(world,bots,p,dt,callbacks){const T=world.THREE;for(const b of bots){if(!b.alive)continue;const delta=new T.Vector3(p.pos.x-b.pos.x,0,p.pos.z-b.pos.z),distance=delta.length();if(distance<.001)continue;delta.normalize();b.fire-=dt;b.attackDelay=Math.max(0,b.attackDelay-dt);const engage=distance<48;let speed=engage?(distance>13?2.2:0):1.25;if(b.cover&&distance<22)speed=distance>19?1.4:0;
+    if(speed){b.pos.addScaledVector(delta,speed*dt);const r=Math.hypot(b.pos.x,b.pos.z);if(r>106)b.pos.multiplyScalar(106/r);}b.mesh.position.set(b.pos.x,0,b.pos.z);b.mesh.rotation.y=Math.atan2(-delta.x,-delta.z);b.mesh.userData.gun.rotation.y=Math.sin(performance.now()*.002+b.id)*.035;
+    if(engage&&b.fire<=0&&distance<42){b.fire=1.35+(b.id%4)*.3;if(Math.random()<.73){callbacks.damage(5+Math.random()*4);callbacks.tracer(b.pos.clone(),p.pos.clone());}}
+  }}
+export function eliminateBot(world,b,callback){if(!b.alive)return;b.alive=false;world.scene.remove(b.mesh);callback(b);}

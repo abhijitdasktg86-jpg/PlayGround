@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#87d8ff" />
+  <title>Dropzone — Island Royale</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffbd3d'/%3E%3Cpath d='M32 10l16 42H16z' fill='%23212b4f'/%3E%3Ccircle cx='32' cy='35' r='7' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-root"></div>
+  <div class="vignette"></div>
+  <header class="top-hud">
+    <div class="brand"><span class="brand-mark">✦</span><div><b>DROPZONE</b><small>ISLAND ROYALE</small></div></div>
+    <div class="match-pill"><span class="live-dot"></span><span id="phase-label">MATCH STARTING</span><i></i><span id="storm-label">STORM IN 00:30</span></div>
+    <div class="alive-pill"><span>♙</span><b id="alive-count">12</b><small>ALIVE</small></div>
+  </header>
+  <div class="left-stack">
+    <div class="map-card"><div class="map-title">ISLAND <span>● LIVE</span></div><canvas id="minimap" width="176" height="176"></canvas><div class="map-coords">SANDY SHORES · SECTOR 04</div></div>
+    <div class="feed" id="feed"></div>
+  </div>
+  <div class="right-stack"><div class="objective-card"><span class="objective-icon">◉</span><div><b id="objective-title">LAND ON THE ISLAND</b><small id="objective-sub">Eliminate bots. Stay in the storm circle.</small></div></div><div class="keys-card"><b>FIELD GUIDE</b><p><kbd>WASD</kbd> MOVE <kbd>SHIFT</kbd> SPRINT</p><p><kbd>SPACE</kbd> JUMP <kbd>C</kbd> CROUCH</p><p><kbd>CLICK</kbd> FIRE <kbd>R</kbd> RELOAD</p><p><kbd>B</kbd> BUILD <kbd>F</kbd> HARVEST</p></div></div>
+  <div class="crosshair" id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div class="hit-marker" id="hit-marker">✕</div>
+  <div class="center-prompt" id="center-prompt">CLICK TO DROP IN</div>
+  <div class="toast" id="toast"></div>
+  <div class="bottom-hud">
+    <div class="vitals"><div class="vital-label"><span>♥</span> VITALS <b id="health-num">100</b></div><div class="bar-track"><div id="health-bar" class="bar health"></div></div><div class="vital-label shield-label"><span>⬟</span> SHIELD <b id="shield-num">100</b></div><div class="bar-track"><div id="shield-bar" class="bar shield"></div></div></div>
+    <div class="inventory" id="inventory"></div>
+    <div class="resources"><b>BUILD</b><span>▰ <i id="wood-num">80</i></span><span>◆ <i id="stone-num">50</i></span><span>⬢ <i id="metal-num">30</i></span></div>
+  </div>
+  <div class="ammo-panel"><div class="weapon-name"><span id="rarity-dot"></span><b id="weapon-name">ASSAULT RIFLE</b><small id="weapon-rarity">UNCOMMON</small></div><div class="ammo-count"><b id="ammo-num">30</b><span>/ <i id="reserve-num">120</i></span><small>AMMO</small></div></div>
+  <div class="storm-warning" id="storm-warning">⚠ STORM IS CLOSING IN</div>
+  <div class="modal" id="start-modal"><div class="modal-card start-card"><div class="eyebrow">DROPZONE · LOCAL MATCH</div><h1>One island.<br><span>One winner.</span></h1><p>Drop into a bright little battleground. Loot up, outbuild the bots, and keep ahead of the storm.</p><div class="start-stats"><div><b>12</b><small>PLAYERS</small></div><div><b>06:00</b><small>MATCH TIME</small></div><div><b>∞</b><small>REMATCHES</small></div></div><button id="start-button">DROP IN <span>→</span></button><small class="start-hint">MOUSE + KEYBOARD · OFFLINE BOTS · NO DOWNLOADS</small></div></div>
+  <div class="modal hidden" id="end-modal"><div class="modal-card end-card"><div class="eyebrow" id="end-eyebrow">MATCH COMPLETE</div><h1 id="end-title">VICTORY</h1><p id="end-copy">The island is yours.</p><div class="end-stats"><div><b id="kills-num">0</b><small>ELIMINATIONS</small></div><div><b id="time-num">00:00</b><small>SURVIVED</small></div></div><button id="rematch-button">PLAY AGAIN <span>↻</span></button></div></div>
+  <div class="touch-controls" id="touch-controls"><div class="touch-stick" id="touch-stick"><div></div></div><div class="touch-actions"><button data-touch="jump">↑</button><button data-touch="fire">◎</button><button data-touch="build">▱</button></div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
